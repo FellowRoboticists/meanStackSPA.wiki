@@ -9,3 +9,8 @@ To install the generator:
 The initial application was created as follows:
 
     $ express --ejs --git meanStackSPA
+
+Once built, you can run the base application:
+
+    $ cd meanStackSPA && npm install
+    $ DEBUG=meanStackSPA:* npm start
