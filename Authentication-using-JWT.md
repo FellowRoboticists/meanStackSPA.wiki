@@ -32,6 +32,8 @@ This function succeeds if the 'current_user' has been set on the request.
 
 This function succeeds if the value of the token in the 'X-XSRF-TOKEN' request header matches the value of the '__csrfToken' set on the request.
 
+When it comes time to log out, we take the opportunity to invalidate the cookies set up at login. You can see how this is done in the DELETE method of the '/token' route ('routes/token.js').
+
 That's it for the server side. Not really very complicated.
 
 ## Browser side
