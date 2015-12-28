@@ -6,9 +6,9 @@ As usual, there are two sides to the problem: the server side and the browser si
 
 ## Server side
 
-The server side is the arbiter of authentication, so things will start here. We'll be using a third-party library to simplify the encoding and decoding of the JWT tokens (jwt-simple - see package.json).
+The server side is the arbiter of authentication, so things will start here. We'll be using a third-party library to simplify the encoding and decoding of the JWT tokens (jsonwebtoken - see package.json).
 
-The first thing to deal with is the creation of the JWT token and passing it to the browser. We do this when we authenticate. So, in our case, take a look at the POST method of 'routes/token.js'. After we've verified the supplied credentials, we make a call to 'authentication.createJWTToken(user, res)'. You can find the implementation of this in 'services/authentication.js'. This function creates a JWT token with a payload of the user id of the user that was authenticated and a random string to use for a CSRF token. The JWT token and the CSRF token are set up as cookies on the response. The name of the CSRF token MUST be 'XSRF-TOKEN' to allow AngularJS to do it's default thing with it.
+The first thing to deal with is the creation of the JWT token and passing it to the browser. We do this when we authenticate. So, in our case, take a look at the POST method of 'routes/token.js'. After we've verified the supplied credentials, we make a call to 'authentication.createJWTToken(user, res)'. You can find the implementation of this in 'services/authentication.js'. This function creates a JWT token with a payload of the user id of the user that was authenticated and a random string to use for a CSRF token (additionally, the token is set to expire in 24 hours). The JWT token and the CSRF token are set up as cookies on the response. The name of the CSRF token MUST be 'XSRF-TOKEN' to allow AngularJS to do it's default thing with it.
 
 When the browser needs to make a request to the API, it will read the value of the JWT-TOKEN cookie and place it in the 'Authorization' request header as: 'Bearer <token-string>'. AngularJS will automatically read the value of the XSRF-TOKEN cookie and place it in the 'X-XSRF-TOKEN' request header. I'll explain how this works in the next section.
 
