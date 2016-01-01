@@ -1,0 +1,34 @@
+# Overview
+
+We have a significant requirement to be able to upload files and store them in GridFS. We also need to be able to download those files out of GridFS.
+
+# GridFS
+
+Mongo provides a way of dealing with the storage of large files in an efficient way. The challenge is to access the GridFS API using mongoose. Fortunately, we found the 'gridfs-stream' package which provides a streaming interface to GridFS. This means we won't need to do a lot of file IO in our controllers. This library talks very nicely with mongoose. We are able to leverage the mongoose connection, which was somewhat of a problem in the Sails environment.
+
+I put together a service (services/grid.js) that encapsulates four major feature requirements:
+
+1. Given a file on the filesystem, stream it into GridFS
+2. Remove the file from GridFS
+3. Stream a file out of GridFS onto the file system
+4. Stream a file out of GridFS into a buffer to download
+
+So far, these things have done everything I could ask of them.
+
+# File Uploads
+
+There are two sides to this feature (as usual): Client and Server side.
+
+## Client Side 
+
+We are using the Angular File Uploader bower package to provide the uploading service. (See bower.json and gulpfile.js/config.json.
+
+You can see how this is used in the application under 'src/document/add'. The Angular File Uploader provides support for multiple files to be uploaded at once.
+
+## Server Side
+
+To deal with file uploads, we needed to use some middleware. In our case, we chose the 'multer' npm package. See the 'routes/documents.js' file to see how multer is being used. In these routes you can see how everything ties together.
+
+# Remaining Issues
+
+The key remaining issue is that when we use a regular href link in the HTML to download the file, we aren't getting the Authorization header to be populated. Clearly, the Angular $httpProvider is being bypassed. Need to figure out how to deal with that one.
