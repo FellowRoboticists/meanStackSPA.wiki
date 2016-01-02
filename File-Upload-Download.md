@@ -29,14 +29,12 @@ You can see how this is used in the application under 'src/document/add'. The An
 
 To deal with file uploads, we needed to use some middleware. In our case, we chose the 'multer' npm package. See the 'routes/documents.js' file to see how multer is being used. In these routes you can see how everything ties together.
 
-# Remaining Issues
+# Fixed Issues
 
-The key remaining issue is that when we use a regular href link in the HTML to download the file, we aren't getting the Authorization header to be populated. Clearly, the Angular $httpProvider is being bypassed. Need to figure out how to deal with that one.
+The key remaining issue was that when we use a regular anchor tag in the HTML to download the file, we aren't getting the Authorization header to be populated. Clearly, the Angular $httpProvider is being bypassed. 
 
-Note: I got some great advice on this one. What we will be doing is a two-phase approach. AngularJS will first make a POST call to retrieve a token from the server that will serve as authentication. Then a subsequen GET call will be made with the same URL, but a with a query-parameter of token and the token value provided by the previous post.
+I got some great advice on this one. What we are now doing is a two-phase approach. AngularJS will first make a POST call to retrieve a token from the server that will serve as authentication. Then a subsequen GET call will be made with the same URL, but a with a query-parameter of token and the token value provided by the previous post.
 
-The token itself will be a JWT where the payload is the URL of the resource to be accessed and the expiration time of the token (roughly five minutes). When the GET call receives the request, it will verify that the expiration date is still good and the URL is the same as the GET call. If these things are true, then the download request will be fulfilled.
+The token itself is a JWT where the payload is the URL of the resource to be accessed and the expiration time of the token (roughly five minutes). When the GET call receives the request, it verifies that the expiration date is still good and the URL is the same as the GET call. If these things are true, then the download request will be fulfilled. Take a look at the routes/documents.js file for the route actions and service/authentication.js for the middleware support and JWT creation for this use-case.
 
-I've got someone who will be writing the AngularJS directive that will deal with the client side.
-
-Wish us luck.
+Thanks Brian for providing an AngularJS directive (fileDownload.js) to make the client-side operational.
