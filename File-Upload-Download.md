@@ -32,3 +32,11 @@ To deal with file uploads, we needed to use some middleware. In our case, we cho
 # Remaining Issues
 
 The key remaining issue is that when we use a regular href link in the HTML to download the file, we aren't getting the Authorization header to be populated. Clearly, the Angular $httpProvider is being bypassed. Need to figure out how to deal with that one.
+
+Note: I got some great advice on this one. What we will be doing is a two-phase approach. AngularJS will first make a POST call to retrieve a token from the server that will serve as authentication. Then a subsequen GET call will be made with the same URL, but a with a query-parameter of token and the token value provided by the previous post.
+
+The token itself will be a JWT where the payload is the URL of the resource to be accessed and the expiration time of the token (roughly five minutes). When the GET call receives the request, it will verify that the expiration date is still good and the URL is the same as the GET call. If these things are true, then the download request will be fulfilled.
+
+I've got someone who will be writing the AngularJS directive that will deal with the client side.
+
+Wish us luck.
