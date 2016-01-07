@@ -31,9 +31,9 @@ To deal with file uploads, we needed to use some middleware. In our case, we cho
 
 # Fixed Issues
 
-The key remaining issue was that when we use a regular anchor tag in the HTML to download the file, we aren't getting the Authorization header to be populated. Clearly, the Angular $httpProvider is being bypassed. 
+The key remaining issue was that when we use an unadorned anchor tag in the HTML to download the file, we aren't getting the Authorization header to be populated. Clearly, the Angular $httpProvider is being bypassed. 
 
-I got some great advice on this one. What we are now doing is a two-phase approach. AngularJS will first make a POST call to retrieve a token from the server that will serve as authentication. Then a subsequen GET call will be made with the same URL, but a with a query-parameter of token and the token value provided by the previous post.
+I got some great advice on this one. What we are now doing is a two-phase approach. AngularJS will first make an async (authorized) GET call to retrieve a token from the server that will serve as authentication. Then a subsequent synchronous GET call will be made with the same URL, but a with a query-parameter of token and the token value provided by the previous post.
 
 The token itself is a JWT where the payload is the URL of the resource to be accessed and the expiration time of the token (roughly five minutes). When the GET call receives the request, it verifies that the expiration date is still good and the URL is the same as the GET call. If these things are true, then the download request will be fulfilled. Take a look at the routes/documents.js file for the route actions and service/authentication.js for the middleware support and JWT creation for this use-case.
 
